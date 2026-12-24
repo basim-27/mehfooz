@@ -1,0 +1,6 @@
+{
+  "name": "Mehfooz",
+  "description": "Public safety and emergency response web application for Pakistan with covert duress PIN protection, Safe Walk timer, offline-first SOS queue, verified hazard reporting, responder dispatch console, and multilingual Gemini safety guide.",
+  "requestFramePermissions": ["geolocation", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

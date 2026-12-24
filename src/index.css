@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-subtle: var(--border-subtle);
+  --color-strong: var(--border-strong);
+
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
+  --color-accent-fg: var(--accent-fg);
+
+  --color-healthy: var(--status-healthy);
+  --color-healthy-soft: var(--status-healthy-soft);
+  --color-healthy-border: var(--status-healthy-border);
+  --color-healthy-text: var(--status-healthy-text);
+
+  --color-warning: var(--status-warning);
+  --color-warning-soft: var(--status-warning-soft);
+  --color-warning-border: var(--status-warning-border);
+  --color-warning-text: var(--status-warning-text);
+
+  --color-danger: var(--status-danger);
+  --color-danger-dark: var(--status-danger-dark);
+  --color-danger-soft: var(--status-danger-soft);
+  --color-danger-border: var(--status-danger-border);
+  --color-danger-text: var(--status-danger-text);
+}
+
+:root,
+:root[data-theme="obsidian-cyan"] {
+  color-scheme: dark;
+  --bg-canvas: #090C12;
+  --bg-surface: #111622;
+  --bg-elevated: #171E2E;
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --text-faint: #64748B;
+
+  --accent: #22D3EE;
+  --accent-hover: #06B6D4;
+  --accent-soft: rgba(34, 211, 238, 0.12);
+  --accent-border: rgba(34, 211, 238, 0.36);
+  --accent-fg: #041016;
+
+  --status-healthy: #10B981;
+  --status-healthy-soft: rgba(16, 185, 129, 0.12);
+  --status-healthy-border: rgba(16, 185, 129, 0.38);
+  --status-healthy-text: #6EE7B7;
+
+  --status-warning: #F59E0B;
+  --status-warning-soft: rgba(245, 158, 11, 0.12);
+  --status-warning-border: rgba(245, 158, 11, 0.38);
+  --status-warning-text: #FCD34D;
+
+  /* Reserved strictly for Active SOS / Duress warnings */
+  --status-danger: #EF4444;
+  --status-danger-dark: #B91C1C;
+  --status-danger-soft: rgba(239, 68, 68, 0.14);
+  --status-danger-border: rgba(239, 68, 68, 0.45);
+  --status-danger-text: #FCA5A5;
+}
+
+:root[data-theme="slate-gold"] {
+  --bg-canvas: #0B0F17;
+  --bg-surface: #131A26;
+  --bg-elevated: #1A2333;
+  --border-subtle: rgba(148, 163, 184, 0.17);
+  --border-strong: rgba(148, 163, 184, 0.3);
+
+  --accent: #EAB308;
+  --accent-hover: #CA8A04;
+  --accent-soft: rgba(234, 179, 8, 0.12);
+  --accent-border: rgba(234, 179, 8, 0.38);
+  --accent-fg: #141002;
+}
+
+:root[data-theme="nordic-emerald"] {
+  --bg-canvas: #080D11;
+  --bg-surface: #0F1820;
+  --bg-elevated: #16222D;
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+
+  --accent: #34D399;
+  --accent-hover: #10B981;
+  --accent-soft: rgba(52, 211, 153, 0.12);
+  --accent-border: rgba(52, 211, 153, 0.36);
+  --accent-fg: #03150E;
+}
+
+/* Women Safety Mode: Discreet low-profile view & muted visual alerts */
+html[data-discreet="true"] {
+  --bg-canvas: #07090D;
+  --bg-surface: #0D1117;
+  --bg-elevated: #131922;
+  --accent: #64748B;
+  --accent-hover: #475569;
+  --accent-soft: rgba(100, 116, 139, 0.14);
+  --accent-border: rgba(100, 116, 139, 0.32);
+  --accent-fg: #F8FAFC;
+  --status-danger: #991B1B;
+  --status-danger-dark: #7F1D1D;
+  --status-danger-soft: rgba(153, 27, 27, 0.12);
+  --status-danger-border: rgba(153, 27, 27, 0.32);
+  --status-danger-text: #CBD5E1;
+  --status-warning: #B45309;
+  --status-warning-soft: rgba(180, 83, 9, 0.12);
+  --status-warning-border: rgba(180, 83, 9, 0.3);
+  --status-warning-text: #CBD5E1;
+}
+
+html[data-discreet="true"] body {
+  filter: brightness(0.9);
+}
+
+html[data-discreet="true"] .animate-duress-badge {
+  animation: none;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Controlled high-contrast duress alert pulse (reserved strictly for active duress) */
+@keyframes duress-blink {
+  0%, 100% {
+    opacity: 1;
+    background-color: #EF4444;
+  }
+  50% {
+    opacity: 0.78;
+    background-color: #B91C1C;
+  }
+}
+
+.animate-duress-badge {
+  animation: duress-blink 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-duress-badge {
+    animation: none;
+  }
+}
+
+/* Leaflet command-center dark theme harmonization */
+html .leaflet-container {
+  background: var(--bg-canvas);
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+}
+
+html .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(190deg) brightness(0.82) contrast(0.94) saturate(0.32);
+}
+
+html .leaflet-popup-content-wrapper {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+html .leaflet-popup-tip {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+html .leaflet-popup-close-button {
+  color: var(--text-muted) !important;
+}
+
+.leaflet-control-zoom a {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: var(--bg-elevated) !important;
+}
+
+.leaflet-control-attribution {
+  background: color-mix(in srgb, var(--bg-canvas) 88%, transparent) !important;
+  color: var(--text-muted) !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--text-secondary) !important;
+}
+
+/* Crisp custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.36);
+}
